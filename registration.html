@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Portal - Registration</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    body { background-color: #f6f9ff; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* TOPBAR */
+    .topbar {
+      background: #fff; border-bottom: 1px solid #e0e6ed;
+      padding: 12px 30px; display: flex; align-items: center;
+      justify-content: space-between; position: sticky; top: 0; z-index: 999;
+    }
+    .topbar .logo { font-size: 22px; font-weight: 800; color: #012970; text-decoration: none; }
+    .topbar .logo span { color: #4154f1; }
+    .topbar nav a {
+      color: #012970; text-decoration: none; font-weight: 600;
+      margin-left: 22px; font-size: 15px; transition: color 0.2s;
+    }
+    .topbar nav a:hover, .topbar nav a.active { color: #4154f1; }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, #012970 0%, #4154f1 100%);
+      color: white; padding: 35px 30px;
+    }
+    .page-header h2 { font-size: 26px; font-weight: 800; margin: 0; }
+    .page-header p { color: #cdd9ff; margin: 5px 0 0; font-size: 14px; }
+
+    /* LAYOUT */
+    .main-wrap { flex: 1; padding: 35px 20px; }
+
+    /* CARD */
+    .reg-card {
+      background: #fff; border-radius: 12px; border: 1px solid #e8edf5;
+      padding: 35px 40px; max-width: 560px; margin: 0 auto;
+      box-shadow: 0 2px 15px rgba(65,84,241,0.06);
+    }
+    .reg-card h4 { color: #012970; font-weight: 800; font-size: 20px; margin-bottom: 25px; }
+
+    .form-label { font-weight: 600; color: #444; font-size: 14px; }
+    .form-control { border-radius: 8px; border: 1px solid #d0d7e8; font-size: 14px; padding: 10px 14px; }
+    .form-control:focus { border-color: #4154f1; box-shadow: 0 0 0 3px rgba(65,84,241,0.12); }
+
+    .input-group-text {
+      background: #eef0ff; border: 1px solid #d0d7e8;
+      color: #4154f1; border-radius: 8px 0 0 8px;
+    }
+    .input-group .form-control { border-radius: 0 8px 8px 0; }
+
+    .btn-register {
+      background: #4154f1; color: white; font-weight: 700;
+      border: none; border-radius: 8px; padding: 11px;
+      font-size: 15px; width: 100%; transition: background 0.2s;
+    }
+    .btn-register:hover { background: #012970; }
+
+    .error-msg { color: #dc3545; font-size: 12px; margin-top: 4px; }
+
+    footer { background: #012970; color: #8898c5; text-align: center; padding: 18px; font-size: 13px; }
+    footer span { color: #4154f1; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <a href="index.html" class="logo">Student<span>Portal</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="registration.html" class="active">Register</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h2><i class="bi bi-person-plus-fill me-2"></i>Student Registration</h2>
+    <p>Fill in the form below to create your student account</p>
+  </div>
+
+  <!-- Form -->
+  <div class="main-wrap">
+    <div class="reg-card">
+      <h4>Create Your Account</h4>
+
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-person"></i></span>
+          <input type="text" id="name" class="form-control" placeholder="Enter your full name"/>
+        </div>
+        <div class="error-msg" id="nameErr"></div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="text" id="email" class="form-control" placeholder="Enter your email"/>
+        </div>
+        <div class="error-msg" id="emailErr"></div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" id="password" class="form-control" placeholder="Create a password"/>
+        </div>
+        <div class="error-msg" id="passErr"></div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+          <input type="password" id="confirmPassword" class="form-control" placeholder="Repeat password"/>
+        </div>
+        <div class="error-msg" id="confirmErr"></div>
+      </div>
+
+      <div class="row">
+        <div class="col-6">
+          <div class="mb-3">
+            <label class="form-label">Age</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+              <input type="text" id="age" class="form-control" placeholder="Your age"/>
+            </div>
+            <div class="error-msg" id="ageErr"></div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="mb-3">
+            <label class="form-label">Gender</label>
+            <select id="gender" class="form-control">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="error-msg" id="genderErr"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-register mt-2" onclick="validateForm()">
+        <i class="bi bi-check-circle me-2"></i>Register Now
+      </button>
+
+      <p class="text-center mt-3" style="font-size:13px; color:#6c757d;">
+        Already registered? <a href="dashboard.html" style="color:#4154f1; font-weight:700;">Go to Dashboard</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <p><span>StudentPortal</span> | University of Wah | Albash Ahmed</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function clearErrors() {
+      ['nameErr','emailErr','passErr','confirmErr','ageErr','genderErr'].forEach(function(id) {
+        document.getElementById(id).innerText = '';
+      });
+    }
+
+    function validateForm() {
+      clearErrors();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var password = document.getElementById('password').value;
+      var confirm = document.getElementById('confirmPassword').value;
+      var age = document.getElementById('age').value.trim();
+      var gender = document.getElementById('gender').value;
+      var valid = true;
+
+      if (!name) { document.getElementById('nameErr').innerText = 'Full name is required.'; valid = false; }
+      if (!email) {
+        document.getElementById('emailErr').innerText = 'Email is required.'; valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('emailErr').innerText = 'Enter a valid email address.'; valid = false;
+      }
+      if (!password) { document.getElementById('passErr').innerText = 'Password is required.'; valid = false; }
+      if (!confirm) {
+        document.getElementById('confirmErr').innerText = 'Please confirm your password.'; valid = false;
+      } else if (password !== confirm) {
+        document.getElementById('confirmErr').innerText = 'Passwords do not match.'; valid = false;
+      }
+      if (!age) {
+        document.getElementById('ageErr').innerText = 'Age is required.'; valid = false;
+      } else if (isNaN(age) || age <= 0) {
+        document.getElementById('ageErr').innerText = 'Age must be a valid number.'; valid = false;
+      }
+      if (!gender) { document.getElementById('genderErr').innerText = 'Please select your gender.'; valid = false; }
+
+      if (valid) {
+        localStorage.setItem('studentName', name);
+        window.location.href = 'dashboard.html';
+      }
+    }
+  </script>
+</body>
+</html>
